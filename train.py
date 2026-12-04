@@ -64,7 +64,17 @@ def get_dataset(config):
     return train_dataloader, val_dataloader, tokenizer_src, tokenizer_target
 
 def get_model(config, vocab_src_len, vocab_target_len):
-    model = build_transformer(vocab_src_len,vocab_target_len,config['seq_len'],config['seq_len'],config['d_model'])
+    model = build_transformer(
+        vocab_src_len,
+        vocab_target_len,
+        config['seq_len'],
+        config['seq_len'],
+        d_model=256,
+        N=3,
+        h=8,
+        dropout=0.1,
+        d_ff=1024
+    )
     return model
 
 def train_model(config):
